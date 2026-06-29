@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CoinFlipper — a minimal, elegant coin flip experience." />
+  <title>CoinFlipper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" role="banner">
+    <span class="logo" aria-label="CoinFlipper">CoinFlipper</span>
+  </header>
+
+  <!-- Main content -->
+  <main class="main" role="main">
+
+    <!-- Coin stage -->
+    <div class="coin-stage" aria-live="polite" aria-atomic="true">
+      <div class="coin-scene">
+        <div class="coin" id="coin" role="img" aria-label="Coin">
+          <div class="coin__face coin__face--heads">
+            <span class="coin__symbol">&#9650;</span>
+          </div>
+          <div class="coin__face coin__face--tails">
+            <span class="coin__symbol">&#9660;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div class="result-wrapper" id="resultWrapper" aria-live="polite">
+      <p class="result" id="result"></p>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button
+        class="btn btn--primary"
+        id="flipBtn"
+        type="button"
+        aria-label="Flip the coin"
+      >
+        Flip Coin
+      </button>
+      <button
+        class="btn btn--secondary"
+        id="resetBtn"
+        type="button"
+        aria-label="Reset the coin"
+      >
+        Reset
+      </button>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

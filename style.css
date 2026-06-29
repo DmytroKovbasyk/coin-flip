@@ -1,0 +1,368 @@
+/* =========================================================
+   CoinFlipper — style.css
+   Ultra-minimal, premium coin flip UI
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. Reset & Base
+   --------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-white:    #ffffff;
+  --color-black:    #111111;
+  --color-gray-100: #f5f5f5;
+  --color-gray-200: #e8e8e8;
+  --color-gray-400: #9a9a9a;
+  --color-gray-600: #555555;
+
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:   cubic-bezier(0.4, 0, 0.2, 1);
+
+  --coin-size: 160px;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-white);
+  color: var(--color-black);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* ---------------------------------------------------------
+   2. Header
+   --------------------------------------------------------- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 28px 40px;
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--color-black);
+  user-select: none;
+}
+
+/* ---------------------------------------------------------
+   3. Main Layout
+   --------------------------------------------------------- */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 80px 24px 60px;
+}
+
+/* ---------------------------------------------------------
+   4. Coin — 3D Scene
+   --------------------------------------------------------- */
+.coin-stage {
+  margin-bottom: 52px;
+}
+
+.coin-scene {
+  width: var(--coin-size);
+  height: var(--coin-size);
+  perspective: 800px;
+  perspective-origin: 50% 50%;
+}
+
+.coin {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  will-change: transform;
+  cursor: default;
+  border-radius: 50%;
+}
+
+/* ----- Faces ----- */
+.coin__face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+/* Heads — front */
+.coin__face--heads {
+  background-color: var(--color-black);
+  transform: rotateY(0deg);
+  /* Subtle rim to add depth */
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.1),
+    inset 0 -1px 0 rgba(0,0,0,0.3);
+}
+
+/* Tails — back */
+.coin__face--tails {
+  background-color: var(--color-gray-100);
+  transform: rotateY(180deg);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.9),
+    inset 0 -1px 0 rgba(0,0,0,0.06);
+}
+
+.coin__symbol {
+  font-size: 28px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.coin__face--heads .coin__symbol {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.coin__face--tails .coin__symbol {
+  color: rgba(0, 0, 0, 0.18);
+}
+
+/* ----- Edge ring: gives 3D depth ----- */
+.coin::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--color-gray-200);
+  transform: rotateY(90deg) scaleX(0.08);
+  background-color: var(--color-gray-200);
+  pointer-events: none;
+}
+
+/* ----- Flip animation ----- */
+@keyframes coinFlip {
+  0%   { transform: rotateY(0deg); }
+  100% { transform: rotateY(var(--flip-end-angle, 1800deg)); }
+}
+
+.coin.flipping {
+  animation: coinFlip 1s var(--ease-out-expo) forwards;
+}
+
+/* ----- Idle subtle float ----- */
+@keyframes coinIdle {
+  0%, 100% { transform: rotateY(var(--resting-angle, 0deg)) translateY(0px); }
+  50%       { transform: rotateY(var(--resting-angle, 0deg)) translateY(-5px); }
+}
+
+.coin.idle {
+  animation: coinIdle 4s var(--ease-in-out) infinite;
+}
+
+/* ---------------------------------------------------------
+   5. Result
+   --------------------------------------------------------- */
+.result-wrapper {
+  min-height: 28px;
+  margin-bottom: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.result {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gray-400);
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 400ms var(--ease-out-expo),
+    transform 400ms var(--ease-out-expo),
+    color 300ms ease;
+}
+
+.result.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.result.result--heads {
+  color: var(--color-black);
+}
+
+.result.result--tails {
+  color: var(--color-gray-600);
+}
+
+/* ---------------------------------------------------------
+   6. Buttons
+   --------------------------------------------------------- */
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn {
+  font-family: var(--font-family);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  transition:
+    transform 250ms var(--ease-out-expo),
+    background-color 200ms ease,
+    opacity 200ms ease,
+    box-shadow 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  position: relative;
+  white-space: nowrap;
+}
+
+.btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.15);
+}
+
+/* --- Primary: Flip Coin --- */
+.btn--primary {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  padding: 16px 40px;
+  min-width: 168px;
+}
+
+.btn--primary:hover:not(:disabled) {
+  transform: scale(1.03);
+  background-color: #2a2a2a;
+}
+
+.btn--primary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn--primary:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+/* --- Secondary: Reset --- */
+.btn--secondary {
+  background-color: var(--color-white);
+  color: var(--color-black);
+  padding: 12px 28px;
+  min-width: 120px;
+  border: 1px solid var(--color-gray-200);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  transform: scale(1.02);
+  background-color: var(--color-gray-100);
+  border-color: var(--color-gray-200);
+}
+
+.btn--secondary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn--secondary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------
+   7. Responsive
+   --------------------------------------------------------- */
+@media (max-width: 480px) {
+  :root {
+    --coin-size: 130px;
+  }
+
+  .header {
+    padding: 22px 24px;
+  }
+
+  .logo {
+    font-size: 14px;
+  }
+
+  .main {
+    padding-top: 72px;
+    padding-bottom: 48px;
+  }
+
+  .coin-stage {
+    margin-bottom: 44px;
+  }
+
+  .result-wrapper {
+    margin-bottom: 36px;
+  }
+
+  .btn--primary {
+    padding: 15px 36px;
+    font-size: 14px;
+  }
+
+  .btn--secondary {
+    padding: 11px 24px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --coin-size: 112px;
+  }
+}
+
+/* ---------------------------------------------------------
+   8. Reduced Motion
+   --------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .coin.flipping {
+    animation-duration: 0.01ms;
+  }
+
+  .coin.idle {
+    animation: none;
+  }
+
+  .result {
+    transition: opacity 150ms ease;
+  }
+
+  .btn {
+    transition: opacity 150ms ease;
+  }
+}
